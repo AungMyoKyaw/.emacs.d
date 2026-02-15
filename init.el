@@ -1,12 +1,20 @@
-;;; folk of
-;;; https://gist.github.com/huytd/6b785bdaeb595401d69adc7797e5c22c#file-init-el
+;;; init.el --- Personal Emacs Configuration -*- lexical-binding: t -*-
+;;
+;; Author: Aung Myo Kyaw
+;; URL: https://github.com/AungMyoKyaw/.emacs.d
+;; License: MIT
+;;
+;; Forked from:
+;; https://gist.github.com/huytd/6b785bdaeb595401d69adc7797e5c22c
 
 (require 'package)
 (setq package-enable-at-startup nil)
 
-(add-to-list 'package-archives '("org" . "http://orgmode.org/elpa/"))
-(add-to-list 'package-archives '("melpa" . "http://melpa.org/packages/"))
-(add-to-list 'package-archives '("melpa-stable" . "http://stable.melpa.org/packages/"))
+;; Use HTTPS for package archives (security)
+(add-to-list 'package-archives '("org" . "https://orgmode.org/elpa/"))
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
+(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/"))
+(add-to-list 'package-archives '("gnu" . "https://elpa.gnu.org/packages/"))
 
 (package-initialize)
 
@@ -18,14 +26,15 @@
 
 ;; Splash Screen
 (setq inhibit-startup-screen t)
-(setq initial-scratch-message ";; Happy Hacking")
+(setq initial-scratch-message ";; Happy Hacking\n\n")
 
-;; enable line number
-(global-linum-mode t)
+;; Enable line numbers
+(global-display-line-numbers-mode t)
 
-;; Other configs
+;; Disable backup and auto-save files
 (setq make-backup-files nil)
 (setq auto-save-default nil)
+(setq create-lockfiles nil)
 
 ;; UI configurations
 (scroll-bar-mode -1)
@@ -71,14 +80,6 @@
    (define-key evil-motion-state-map (kbd "C-u") 'evil-scroll-up))
   :config
   (evil-mode 1))
-
-(use-package evil-escape
-  :ensure t
-  :init
-  (setq-default evil-escape-key-sequence "jj")
-  (setq-default evil-escape-delay 0.15)
-  :config
-  (evil-escape-mode 1))
 
 (use-package evil-commentary
   :ensure t
@@ -248,3 +249,6 @@
 (use-package powerline
   :ensure t
   :config (load-theme 'airline-doom-one))
+
+;;; init.el ends here
+(provide 'init)
