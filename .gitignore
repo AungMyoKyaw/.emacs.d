@@ -1,7 +1,46 @@
-*#
+# Emacs lock files
+.#*
+\#*#
+
+# Backup files
 *~
-todo/
+*.bak
+
+# Auto-save files
 auto-save-list/
+*.autosave
+
+# Package directories
 elpa/
+straight/
+
+# Projectile
 projectile-bookmarks.eld
+projectile.cache
+
+# Recent files
 recentf
+
+# Custom file (if used)
+custom.el
+
+# Tramp
+tramp
+
+# Bookmark file
+bookmark-default.el
+
+# Session files
+.smex-items
+.tern-port
+
+# Temporary directories
+todo/
+tmp/
+
+# Desktop file
+desktop
+desktop.lock
+
+# Transient
+transient/
